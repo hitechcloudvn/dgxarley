@@ -7,7 +7,15 @@ on:
 jobs:
   update-stats-python:
     runs-on: ubuntu-latest
+    env:
+      GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+      GIST_ID: ${{ secrets.GIST_ID }}
+      REPO_TOKEN: ${{ secrets.REPO_PRIV_TOKEN }}
     steps:
+      - name: Skip notice (secrets not configured)
+        if: env.GIST_TOKEN == '' || env.GIST_ID == '' || env.REPO_TOKEN == ''
+        run: echo "::notice::GIST_TOKEN / GIST_ID / REPO_PRIV_TOKEN secrets are not set in this repository; clone badge update skipped."
+
       - name: Checkout Code
         uses: actions/checkout@v5
 
@@ -24,9 +32,7 @@ jobs:
 
       # 3. Das Python-Skript ausführen
       - name: Run Update Script
+        if: env.GIST_TOKEN != '' && env.GIST_ID != '' && env.REPO_TOKEN != ''
         env:
-          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
-          GIST_ID: ${{ secrets.GIST_ID }}
-          REPO_TOKEN: ${{ secrets.REPO_PRIV_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python repo_scripts/update_badge.py

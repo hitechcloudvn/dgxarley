@@ -126,6 +126,9 @@ exclude = '''(?x)(
 module = [
     "cv2", "numpy", "pytesseract", "kubernetes.*",
     "aiohttp", "ascii_magic", "uvicorn", "fastapi", "fastapi.*",
+    # sglang runs only inside the inference pods; it is not installed in CI
+    # (its flashinfer build deps have no wheels for Python 3.14).
+    "sglang", "sglang.*",
 ]
 ignore_missing_imports = true
 

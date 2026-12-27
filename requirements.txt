@@ -6,6 +6,7 @@ requests
 dnspython
 ascii_magic
 loguru
+rich
 tabulate
 
 pygithub
