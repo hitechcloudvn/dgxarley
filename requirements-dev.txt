@@ -7,7 +7,6 @@ isort
 mypy
 pytest
 Pillow
-sglang
 pyserial
 fastapi
 uvicorn
